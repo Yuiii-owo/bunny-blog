@@ -2,6 +2,8 @@
 
 [简体中文](README.md) | **English** | [日本語](README.ja.md)
 
+**Live preview:** <https://yuiii-owo.github.io/bunny-blog/> (GitHub Pages)
+
 > A local-first Markdown blog and writing studio that ties the homepage, article reading, and writing stage together with WebGL particles.
 
 **WebGL particle engine · 5 languages · Particle reading · Local writing studio · Static site build**

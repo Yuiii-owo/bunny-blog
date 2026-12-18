@@ -2,6 +2,8 @@
 
 **简体中文** | [English](README.en.md) | [日本語](README.ja.md)
 
+**在线预览：** <https://yuiii-owo.github.io/bunny-blog/>（GitHub Pages）
+
 > 一个本地优先的 Markdown 博客与写作工作台，用 WebGL 粒子把首页、文章阅读和写作舞台串起来。
 
 **WebGL 粒子引擎 · 5 种语言 · 粒子阅读 · 本地写作工作台 · 静态站构建**

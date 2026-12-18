@@ -2,6 +2,8 @@
 
 [简体中文](README.md) | [English](README.en.md) | **日本語**
 
+**オンラインプレビュー：** <https://yuiii-owo.github.io/bunny-blog/>（GitHub Pages）
+
 > ローカルファーストの Markdown ブログと執筆スタジオ。WebGL パーティクルでホーム、記事閲覧、執筆ステージをつなぎます。
 
 **WebGL パーティクルエンジン · 5 言語 · パーティクルリーディング · ローカル執筆スタジオ · 静的サイトビルド**
