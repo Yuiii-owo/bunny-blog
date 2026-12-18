@@ -1,0 +1,7 @@
+<!doctype html><html lang="ko" ><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>로더의 관점에서 ELF 읽기 · Bunny Blog</title><meta name="description" content="프로그램 헤더, 섹션과 프로세스 메모리 맵을 비교합니다."><style>body{margin:0 auto;max-width:740px;padding:5vh 6vw 15vh;background:#0d1111;color:#f1eee8;font:18px/1.95 system-ui;overflow-wrap:anywhere}a,h2,h3{color:#96ead2}a{text-underline-offset:5px}header,small{font-size:15px;color:#c6c0b8}header{display:flex;justify-content:space-between}h1{line-height:1.34;margin:2em 0 .35em}h2{font-size:1.36em;margin-top:2em}pre,blockquote{background:#8881;padding:16px;overflow:auto}code{font-size:.92em;color:#ffbe77}img{max-width:100%}table{display:block;overflow:auto;border-collapse:collapse}td,th{border:1px solid #8886;padding:.35em .6em}hr{border:0;border-top:1px solid #8885;margin:2em 0}</style><body><header><a href="../index.html?lang=ko#notes" >← Bunny Blog</a><a href="../index.html?lang=ko#post/elf-segments">입자 보기 ↗</a></header><article><h1>로더의 관점에서 ELF 읽기</h1><small>Bunny　/　2026-10-27　/　파일 형식</small><hr><h2>프로그램 헤더 확인</h2>
+<p>프로그램 헤더 테이블에서 로드 가능한 세그먼트를 찾습니다. 파일 오프셋, 가상 주소, 파일과 메모리에서의 크기, 권한을 기록합니다.</p>
+<h2>섹션 살펴보기</h2>
+<p>섹션은 링크와 분석에 필요한 구조를 나타냅니다. 한 세그먼트에 여러 섹션이 들어갈 수 있고 그 경계가 메모리 매핑과 정확히 일치하지 않을 수도 있습니다.</p>
+<h2>실제 매핑과 대조</h2>
+<p>직접 만든 프로그램의 헤더와 디버거의 메모리 맵을 비교합니다. 차이를 설명할 때는 페이지 정렬과 동적 로드를 고려합니다.</p>
+</article></body></html>

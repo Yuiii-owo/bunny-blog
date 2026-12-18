@@ -1,0 +1,8 @@
+[
+  "function-boundaries",
+  "pe-addresses",
+  "trace-notes",
+  "compiler-signatures",
+  "elf-segments",
+  "hex-diff"
+]

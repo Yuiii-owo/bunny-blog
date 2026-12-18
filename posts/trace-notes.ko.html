@@ -1,0 +1,7 @@
+<!doctype html><html lang="ko" ><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>재현할 수 있는 디버깅 기록 남기기 · Bunny Blog</title><meta name="description" content="모듈 기준 주소와 상대 주소, 주요 관찰값을 남겨 다음 분석에 활용합니다."><style>body{margin:0 auto;max-width:740px;padding:5vh 6vw 15vh;background:#0d1111;color:#f1eee8;font:18px/1.95 system-ui;overflow-wrap:anywhere}a,h2,h3{color:#96ead2}a{text-underline-offset:5px}header,small{font-size:15px;color:#c6c0b8}header{display:flex;justify-content:space-between}h1{line-height:1.34;margin:2em 0 .35em}h2{font-size:1.36em;margin-top:2em}pre,blockquote{background:#8881;padding:16px;overflow:auto}code{font-size:.92em;color:#ffbe77}img{max-width:100%}table{display:block;overflow:auto;border-collapse:collapse}td,th{border:1px solid #8886;padding:.35em .6em}hr{border:0;border-top:1px solid #8885;margin:2em 0}</style><body><header><a href="../index.html?lang=ko#notes" >← Bunny Blog</a><a href="../index.html?lang=ko#post/trace-notes">입자 보기 ↗</a></header><article><h1>재현할 수 있는 디버깅 기록 남기기</h1><small>Bunny　/　2026-11-20　/　도구</small><hr><h2>실험 조건 기록</h2>
+<p>샘플 식별자, 도구 버전, 시스템 아키텍처와 입력을 적습니다. 직접 만든 프로그램은 빌드 옵션도 남깁니다. 최적화로 함수 배치가 달라질 수 있습니다.</p>
+<h2>상대 주소 활용</h2>
+<p>화면 캡처에 모듈 이름과 로드 베이스, 오프셋을 첨부합니다. 실행마다 절대 주소가 달라질 수 있어 같은 빌드에서는 상대 주소가 유용합니다. 데이터 비교에는 바이트 순서와 폭도 적습니다.</p>
+<h2>관찰과 해석 구분</h2>
+<p>레지스터와 메모리 값을 먼저 적고 필드가 길이라고 판단한 이유를 덧붙입니다. 반례가 나오면 관찰값은 보존하고 설명을 수정합니다.</p>
+</article></body></html>
