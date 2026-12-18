@@ -1,0 +1,55 @@
+*{box-sizing:border-box}
+:root{--ink:#162e2b;--green:#126150;--edge:#dbe3df;--wash:#f4f7f5;color:var(--ink);font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+body{margin:0;background:var(--wash)}
+aside{background:#102925;color:#eafbf4;position:fixed;inset:0 auto 0 0;width:218px;display:flex;flex-direction:column;padding:35px 20px;gap:54px}
+aside strong,nav,header,.row,.tools{display:flex;align-items:center;gap:10px}
+aside strong{font-size:21px;letter-spacing:-.6px}svg{color:#abedd2}nav{flex-direction:column;align-items:stretch}
+aside a{margin-top:auto;text-decoration:none;color:#b9d2ca;padding-left:15px}
+main{margin-left:218px;padding:0 4vw 6vh}
+header{height:84px;border-bottom:1px solid var(--edge);justify-content:space-between;margin-bottom:34px}
+#state,small,.muted{font-size:13px;color:#647976}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:8px;border:1px solid #d0dcd6;background:white;padding:9px 13px;min-width:0}
+button{cursor:pointer;transition:background .15s;font-size:14px;font-weight:550}
+button:hover{background:#e8f4ee}
+button:disabled{opacity:.5;cursor:default}
+nav button{color:#c1d7ce;text-align:left;background:none;border:0;padding:13px 18px;font-size:15px}
+nav button:hover,nav .chosen{background:#254741;color:white}
+nav .chosen{box-shadow:inset 3px 0 #9bdfc4}
+.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover{background:#17473e}
+.warn{color:#a1463d}
+input,select,textarea{display:block;width:100%;margin-top:5px;font-weight:400}
+input[type=color]{height:42px;padding:5px}
+input[type=range]{accent-color:var(--green);padding:0}
+:focus-visible{outline:2px solid #57ac93;outline-offset:2px}
+h1{font-size:30px;letter-spacing:-1px;line-height:1.4;margin:0}h2{font-size:18px;margin:0 0 16px}
+.row{justify-content:space-between;margin-bottom:22px;flex-wrap:wrap}
+.tools{flex-wrap:wrap}.tools>*{width:auto;margin:0}
+.panel,.list{border:1px solid var(--edge);background:white;border-radius:15px;overflow:hidden}
+.panel{padding:24px;margin-bottom:20px}
+.grid,.split,.post{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.split{grid-template-columns:minmax(300px,1fr) minmax(310px,1fr);align-items:start}
+label{display:block;font-size:14px;font-weight:600}
+.wide{grid-column:1/-1}
+.list button{width:100%;text-align:left;border:0;border-radius:0}
+.post{align-items:center;grid-template-columns:minmax(0,1fr) 100px 100px 74px 18px;padding:21px 24px;font-size:15px}
+.post+.post{border-top:1px solid var(--edge)}
+.post b,.post small{overflow:hidden;display:block;text-overflow:ellipsis;white-space:nowrap}
+.post b{font-size:17px;margin-bottom:3px}
+.badge{background:#e6f5ee;color:#17654b;border-radius:30px;text-align:center;padding:4px;font-size:13px}
+.draft{background:#fff3dd;color:#8f5b2c}
+textarea{resize:vertical}
+#body{min-height:420px;font:15px/1.85 Consolas,monospace}
+iframe{border:0;border-radius:13px;width:100%;display:block;background:#0d1111}
+#preview{height:75vh}
+#stage{height:min(61vh,530px);min-height:320px}
+.pin{position:sticky;top:20px}
+#message:not(:empty){position:fixed;bottom:25px;left:50%;transform:translateX(-50%);color:white;padding:12px 22px;background:var(--ink);border-radius:9px;box-shadow:0 8px 25px #10292530;z-index:4}
+#sketch{width:100%;background:#102925;touch-action:none;cursor:crosshair;border-radius:9px}
+#shapeInputs{margin:16px 0}output{float:right;color:var(--green)}
+@media(max-width:1000px){aside{position:static;width:auto;flex-direction:row;align-items:center;padding:12px;gap:10px;flex-wrap:wrap}aside a{margin:auto 0 auto auto}nav{flex-direction:row}main{margin:0;padding:0 3vw 6vh}}
+@media(max-width:730px){.split{grid-template-columns:1fr}.post{grid-template-columns:minmax(0,1fr) 65px}.post>small,.post>span:last-child{display:none}nav button{padding:7px}.pin{position:static}.panel{padding:15px}.grid{gap:12px}.tools>*{max-width:100%}h1{font-size:25px}header{height:70px;margin-bottom:18px}aside strong{font-size:16px}button{padding:8px 10px}}
+
+#content-lang{width:auto;margin:0} .row>.tools{flex-wrap:wrap}
+
+#workbench-lang{background:#193833;border-color:#41645e;color:white;max-width:160px} .post{grid-template-columns:minmax(0,1fr) 110px 98px 89px 18px}@media(max-width:730px){.post{grid-template-columns:minmax(0,1fr) 90px} header{height:auto;padding:12px 0;flex-wrap:wrap}}

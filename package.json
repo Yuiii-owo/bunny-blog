@@ -1,0 +1,16 @@
+{
+  "name": "bunny-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/bunny.js serve",
+    "build": "node scripts/bunny.js build",
+    "new": "node scripts/bunny.js new",
+    "test": "node --test tests/bunny.test.js"
+  },
+  "dependencies": {
+    "marked": "^15.0.12",
+    "sanitize-html": "^2.17.0",
+    "three": "^0.180.0"
+  }
+}

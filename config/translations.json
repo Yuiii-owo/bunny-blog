@@ -1,0 +1,158 @@
+{
+  "function-boundaries": {
+    "en": {
+      "title": "How to identify function boundaries",
+      "summary": "Cross-check call sites, return paths and unwind metadata.",
+      "tag": "Reverse engineering",
+      "body": "![Illustration](media/ec36e2edeac6052d8a634eb30c8b5c326e33668a0bfb681e260b21895a62c709.jpeg)\n\n## Start with a candidate entry point\n\nCompile a program with symbols, then study a stripped copy. Record the suspected entry address, the instructions that call it and its section. Compare your findings with the original symbols only after you have formed a hypothesis.\n\n## Follow the basic blocks\n\nTrace each conditional branch. Does either path leave the function? A jump to another function may be a tail call. Multiple returns can belong to one function, especially when it exits early.\n\n## Check independent evidence\n\nWhere available, compare unwind tables with the disassembly and inspect other callers for matching arguments and return-value use. Document conflicting evidence and what remains to be checked."
+    },
+    "ja": {
+      "title": "関数の境界を見極める",
+      "summary": "呼び出し元、復帰経路、アンワインド情報を照合する。",
+      "tag": "逆解析",
+      "body": "![イラスト](media/ec36e2edeac6052d8a634eb30c8b5c326e33668a0bfb681e260b21895a62c709.jpeg)\n\n## 入口の候補を記録する\n\n自分でシンボル付きのプログラムをビルドし、シンボルを削除したコピーを調べます。入口の候補、そこを呼ぶ命令、所属セクションを記録し、最後に元のシンボルと照合します。\n\n## 基本ブロックをたどる\n\n条件分岐の先が関数内に残るかを確認します。別の関数へのジャンプは末尾呼び出しの可能性があります。早期リターンがあると、一つの関数に複数の復帰命令が現れます。\n\n## 別の根拠と照合する\n\n利用できる場合はアンワインド表と逆アセンブル結果を比べ、他の呼び出し元で引数と戻り値の扱いも確認します。矛盾する点は再検証のために記録します。"
+    },
+    "zh-TW": {
+      "title": "如何確認函式邊界",
+      "summary": "從呼叫位置、返回路徑和堆疊回溯資訊尋找相互支持的證據。",
+      "tag": "逆向分析",
+      "body": "![插圖](media/ec36e2edeac6052d8a634eb30c8b5c326e33668a0bfb681e260b21895a62c709.jpeg)\n\n## 先記錄可能的進入點\n\n用自己編譯且保留符號的程式開始，再用移除符號的副本練習。記錄反組譯器標示的位址、呼叫該位址的指令與所在區段。分析後再對照有符號的版本，判斷哪些結論有充分依據。\n\n## 沿基本區塊追蹤\n\n沿著條件跳躍檢查各個分支是否留在函式內。若直接跳到另一個函式，可能是編譯器做了尾端呼叫最佳化。同一個函式也可能有多條返回指令，尤其是有提前返回的程式碼。\n\n## 對照獨立證據\n\n在支援的平台上，比對堆疊回溯表與反組譯結果，再從其他呼叫位置確認參數傳遞和回傳值的用法。證據有衝突時，保留候選邊界並記下待查的觀察。"
+    },
+    "ko": {
+      "title": "함수의 경계를 확인하는 방법",
+      "summary": "호출 위치와 반환 경로, 스택 해제 정보를 대조합니다.",
+      "tag": "역분석",
+      "body": "![삽화](media/ec36e2edeac6052d8a634eb30c8b5c326e33668a0bfb681e260b21895a62c709.jpeg)\n\n## 진입점 후보 기록\n\n직접 컴파일한 프로그램에서 심볼을 보관하고 심볼을 제거한 사본을 분석합니다. 진입점 후보의 주소, 호출 명령, 소속 섹션을 기록합니다. 분석한 뒤 원래 심볼과 비교합니다.\n\n## 기본 블록 추적\n\n조건 분기의 각 경로가 함수 안에 남는지 확인합니다. 다른 함수로 바로 이동한다면 꼬리 호출일 수 있습니다. 조기 반환이 있으면 한 함수에 반환 명령이 여러 개 나타나기도 합니다.\n\n## 독립된 근거 대조\n\n가능하면 스택 해제 테이블을 디스어셈블리 결과와 비교합니다. 다른 호출 위치의 인자 전달과 반환값 사용도 살펴봅니다. 근거가 충돌하면 다시 살펴볼 지점을 기록합니다."
+    }
+  },
+  "pe-addresses": {
+    "en": {
+      "title": "PE files: RVA and file offsets",
+      "summary": "Use section headers to map addresses and spot bytes that exist only in memory.",
+      "tag": "File formats",
+      "body": "## Three reference points\n\nA file offset starts at the beginning of the file. An RVA is relative to the image base. A runtime virtual address includes the actual load base. Check which address your tool displays before opening the hex view.\n\n## Locate the bytes\n\nSubtract the section’s VirtualAddress from the RVA. If the result falls within the raw data, add it to PointerToRawData. Headers follow separate rules, so check SizeOfHeaders and file bounds.\n\n## Zero-filled memory\n\nA section can occupy more space in memory than on disk. An RVA in the zero-filled region has no corresponding file byte. Record this explicitly and check whether the calculated range extends past the file."
+    },
+    "ja": {
+      "title": "PE の RVA とファイルオフセット",
+      "summary": "セクション表からアドレスを対応付け、ディスク上にない領域を識別する。",
+      "tag": "ファイル形式",
+      "body": "## 基準点を確認する\n\nファイルオフセットはファイル先頭、RVA はイメージベースを基準とします。実行時の仮想アドレスには実際のロード先を加えます。ツールがどの値を示すか確認してから十六進表示と照合します。\n\n## 位置を求める\n\nRVA からセクションの VirtualAddress を引きます。結果が生データの範囲内なら PointerToRawData に加えます。ヘッダーは別扱いなので SizeOfHeaders とファイルサイズも確認します。\n\n## ゼロで埋められる領域\n\nメモリ上のセクションがディスク上より大きい場合、ゼロ初期化された部分の RVA に対応するバイトはありません。その旨を記録し、計算範囲の上限も確認します。"
+    },
+    "zh-TW": {
+      "title": "在 PE 檔案中區分 RVA 與檔案偏移量",
+      "summary": "透過區段表建立對應關係，處理沒有磁碟資料的位址。",
+      "tag": "檔案格式",
+      "body": "## 確認基準點\n\n檔案偏移量從檔案開頭起算。RVA 相對於映像基底，執行時的虛擬位址還要加上實際載入基底。先確認工具顯示哪一種位址，再對照十六進位檢視。\n\n## 定位磁碟資料\n\n用 RVA 減去所在區段的 VirtualAddress。若結果落在原始資料範圍內，再加上 PointerToRawData。映像標頭有獨立規則，還要檢查 SizeOfHeaders 和檔案大小。\n\n## 辨識填零區間\n\n區段在記憶體中的大小可能比磁碟上大。填零區間的 RVA 在載入後存在，卻沒有對應的檔案位元組。請記錄這種情形並檢查計算範圍是否越界。"
+    },
+    "ko": {
+      "title": "PE 파일에서 RVA와 파일 오프셋 구분하기",
+      "summary": "섹션 테이블로 주소를 대응시키고 디스크에 없는 영역을 확인합니다.",
+      "tag": "파일 형식",
+      "body": "## 기준점 확인\n\n파일 오프셋은 파일 시작점, RVA는 이미지 베이스를 기준으로 합니다. 실행 중 가상 주소에는 실제 로드 베이스를 더합니다. 도구의 표시 방식을 확인한 뒤 16진수 보기와 비교합니다.\n\n## 파일 위치 계산\n\nRVA에서 섹션의 VirtualAddress를 빼고 결과가 원시 데이터 범위에 속하면 PointerToRawData에 더합니다. 헤더는 규칙이 다르므로 SizeOfHeaders와 파일 크기를 확인합니다.\n\n## 0으로 채우는 영역\n\n메모리의 섹션 크기가 디스크보다 클 수 있습니다. 0으로 초기화된 부분의 RVA에 해당하는 파일 바이트는 없습니다. 이 사실을 적고 계산한 범위가 파일을 벗어나지 않는지 확인합니다."
+    }
+  },
+  "trace-notes": {
+    "en": {
+      "title": "Keeping a reproducible debugging log",
+      "summary": "Record module bases, relative addresses and observations so you can resume later.",
+      "tag": "Tools",
+      "body": "## Capture the context\n\nRecord the sample identifier, tool versions, system architecture and inputs. For your own programs, include the build options. Optimization can change the layout of functions.\n\n## Use relative addresses\n\nFor each screenshot, note the module name, load base and offset. Absolute addresses can change between runs. Module offsets are more useful within the same build. Record byte order and width when comparing data.\n\n## Separate observation from interpretation\n\nWrite down register and memory values before explaining why a field might represent a length. If later evidence contradicts your theory, keep the observations and revise the explanation."
+    },
+    "ja": {
+      "title": "再現できるデバッグ記録",
+      "summary": "モジュールの基底、相対アドレス、観察結果を残して次回に備える。",
+      "tag": "ツール",
+      "body": "## 条件を残す\n\nサンプルの識別子、ツールの版、システムのアーキテクチャ、入力を記録します。自作プログラムならビルド条件も残します。最適化で関数の配置が変わるためです。\n\n## 相対位置を使う\n\n画像にはモジュール名、ロード先、オフセットを添えます。絶対アドレスは実行ごとに変わるため、同じビルドでは相対位置が便利です。データ比較にはバイト順と幅も必要です。\n\n## 観察と解釈を分ける\n\nまずレジスタとメモリの値を書き、その後で長さを表すフィールドだと考えた理由を記します。反例が出たら観察を残して解釈を更新します。"
+    },
+    "zh-TW": {
+      "title": "留下可重現的除錯記錄",
+      "summary": "保留模組基底、相對位址和重要觀察，方便下次繼續。",
+      "tag": "工具筆記",
+      "body": "## 記錄實驗條件\n\n記下樣本識別碼、工具版本、系統架構與輸入。自己編譯的程式也要記錄建置參數。最佳化可能改變函式配置。\n\n## 用相對位置定位\n\n在截圖旁記下模組名稱、載入基底和偏移量。每次執行的絕對位址可能不同，相同版本的模組偏移量較適合比較。比對資料時也要記錄位元組順序與寬度。\n\n## 分開記錄觀察與解釋\n\n先寫下暫存器和記憶體的值，再說明為何推測某欄位代表長度。後續若有反例，可以保留原始觀察並更新解釋。"
+    },
+    "ko": {
+      "title": "재현할 수 있는 디버깅 기록 남기기",
+      "summary": "모듈 기준 주소와 상대 주소, 주요 관찰값을 남겨 다음 분석에 활용합니다.",
+      "tag": "도구",
+      "body": "## 실험 조건 기록\n\n샘플 식별자, 도구 버전, 시스템 아키텍처와 입력을 적습니다. 직접 만든 프로그램은 빌드 옵션도 남깁니다. 최적화로 함수 배치가 달라질 수 있습니다.\n\n## 상대 주소 활용\n\n화면 캡처에 모듈 이름과 로드 베이스, 오프셋을 첨부합니다. 실행마다 절대 주소가 달라질 수 있어 같은 빌드에서는 상대 주소가 유용합니다. 데이터 비교에는 바이트 순서와 폭도 적습니다.\n\n## 관찰과 해석 구분\n\n레지스터와 메모리 값을 먼저 적고 필드가 길이라고 판단한 이유를 덧붙입니다. 반례가 나오면 관찰값은 보존하고 설명을 수정합니다."
+    }
+  },
+  "compiler-signatures": {
+    "en": {
+      "title": "One C program, two compiler outputs",
+      "summary": "Compare how optimization changes loops and conditional branches.",
+      "tag": "Reverse engineering",
+      "body": "## Build a controlled pair\n\nWrite a small program with a loop and an observable result. Keep the compiler and target architecture fixed. Change only the optimization level and save the source, assembly and build options for both versions.\n\n## Follow the result\n\nOptimization can move variables and remove branches. Find the observable result that both versions must preserve, then trace its dependencies backward. Mark conditional moves, unrolling and changes to comparisons.\n\n## State the limits\n\nRecord the compiler version, architecture and flags. Distinguish common patterns from details you saw in just this sample. Verify those details against other builds before generalizing."
+    },
+    "ja": {
+      "title": "同じ C コードを二通りにコンパイルする",
+      "summary": "最適化レベルによるループと条件分岐の違いを調べる。",
+      "tag": "逆解析",
+      "body": "## 条件をそろえる\n\nループと観察可能な戻り値を持つ小さなプログラムを用意します。コンパイラと対象アーキテクチャを固定し、最適化だけを変えてソース、アセンブリ、設定を保存します。\n\n## 結果からたどる\n\n最適化で変数の位置が変わり、分岐が消えることがあります。両方に共通する結果から依存関係を逆にたどり、条件付き移動やループ展開、比較の変化を記録します。\n\n## 適用範囲を明示する\n\nコンパイラの版、対象、オプションを明記します。一般的な傾向と今回だけの観察を分け、別のビルドでも確認します。"
+    },
+    "zh-TW": {
+      "title": "同一段 C 程式碼的兩種編譯結果",
+      "summary": "比較不同最佳化等級下的迴圈與條件分支。",
+      "tag": "逆向分析",
+      "body": "## 準備對照樣本\n\n寫一個包含迴圈與可觀察回傳值的小程式。固定編譯器和目標架構，只調整最佳化等級，分別保存原始碼、組合語言與建置參數。\n\n## 追蹤可觀察的結果\n\n最佳化可能改變變數位置或移除分支。先找兩個版本都必須保留的結果，再往回追蹤資料相依性。標記條件移動、迴圈展開和比較方式的變化。\n\n## 描述適用範圍\n\n註明編譯器版本、架構和參數。區分常見模式與這次樣本的特有現象，再用其他版本驗證。"
+    },
+    "ko": {
+      "title": "같은 C 코드의 두 가지 컴파일 결과",
+      "summary": "최적화 수준에 따른 반복문과 조건 분기의 차이를 비교합니다.",
+      "tag": "역분석",
+      "body": "## 비교 대상 준비\n\n반복문과 관찰 가능한 반환값을 가진 작은 프로그램을 만듭니다. 컴파일러와 대상 아키텍처는 고정하고 최적화 수준만 바꿉니다. 소스와 어셈블리, 빌드 옵션을 각각 저장합니다.\n\n## 결과에서 역추적\n\n최적화로 변수 위치가 바뀌거나 분기가 사라질 수 있습니다. 공통 결과에서 데이터 의존성을 거슬러 올라가며 조건부 이동, 루프 펼치기와 비교 방식의 변화를 표시합니다.\n\n## 결론의 범위\n\n컴파일러 버전, 아키텍처, 옵션을 명시합니다. 일반적인 패턴과 이번 샘플에서만 본 현상을 구분하고 다른 빌드로 확인합니다."
+    }
+  },
+  "elf-segments": {
+    "en": {
+      "title": "Reading ELF from the loader’s perspective",
+      "summary": "Compare program headers, sections and memory mappings.",
+      "tag": "File formats",
+      "body": "## Program headers first\n\nRead the program header table and identify loadable segments. Record each segment’s file offset, virtual address, file size, memory size and permissions.\n\n## Return to the sections\n\nSections describe the organization of data for linking and analysis. A loadable segment can contain several sections, and their boundaries need not align with memory mappings.\n\n## Compare the running process\n\nUse a program you built yourself. Compare its program headers with the debugger’s memory map. Account for page alignment and dynamic loading when explaining differences."
+    },
+    "ja": {
+      "title": "ローダーの視点で ELF を読む",
+      "summary": "プログラムヘッダー、セクション、メモリマップを照合する。",
+      "tag": "ファイル形式",
+      "body": "## プログラムヘッダーから始める\n\nロード可能なセグメントを探します。ファイルオフセット、仮想アドレス、ファイル上とメモリ上のサイズ、権限を記録します。\n\n## セクションに戻る\n\nセクションはリンクや解析のための構造を示します。一つのセグメントが複数のセクションを含み、境界がメモリ配置と一致しないこともあります。\n\n## 実際の配置と比べる\n\n自作のプログラムでヘッダーとデバッガのメモリマップを比較します。差を説明するときはページ境界と動的ロードを考慮します。"
+    },
+    "zh-TW": {
+      "title": "從載入器的角度閱讀 ELF",
+      "summary": "比對程式標頭、區段與行程的記憶體映射。",
+      "tag": "檔案格式",
+      "body": "## 先看程式標頭\n\n從程式標頭表找出可載入的區段，記下檔案偏移量、虛擬位址、檔案大小、記憶體大小與權限。\n\n## 回到節區\n\n節區描述連結和分析需要的結構。一個可載入區段可以涵蓋多個節區，邊界不一定與記憶體映射相同。\n\n## 比對實際映射\n\n用自己建置的程式，比較程式標頭和除錯器的記憶體映射。解釋差異時要考慮分頁對齊與動態載入。"
+    },
+    "ko": {
+      "title": "로더의 관점에서 ELF 읽기",
+      "summary": "프로그램 헤더, 섹션과 프로세스 메모리 맵을 비교합니다.",
+      "tag": "파일 형식",
+      "body": "## 프로그램 헤더 확인\n\n프로그램 헤더 테이블에서 로드 가능한 세그먼트를 찾습니다. 파일 오프셋, 가상 주소, 파일과 메모리에서의 크기, 권한을 기록합니다.\n\n## 섹션 살펴보기\n\n섹션은 링크와 분석에 필요한 구조를 나타냅니다. 한 세그먼트에 여러 섹션이 들어갈 수 있고 그 경계가 메모리 매핑과 정확히 일치하지 않을 수도 있습니다.\n\n## 실제 매핑과 대조\n\n직접 만든 프로그램의 헤더와 디버거의 메모리 맵을 비교합니다. 차이를 설명할 때는 페이지 정렬과 동적 로드를 고려합니다."
+    }
+  },
+  "hex-diff": {
+    "en": {
+      "title": "Putting a hex diff in context",
+      "summary": "Describe a change by its offset, extent and role in the file format.",
+      "tag": "Tools",
+      "body": "## Fix the inputs\n\nSave two files you generated, their creation steps and their hashes. If their sizes differ, check for insertions or deletions before treating all subsequent bytes as changes.\n\n## Realign by structure\n\nMatch corresponding regions using record boundaries. A field may keep its meaning even when its offset changes.\n\n## Provide a short evidence trail\n\nRecord reproducible offsets, ranges and field descriptions. Show how to reach the region from the file header and explain what observable difference the change makes."
+    },
+    "ja": {
+      "title": "十六進の差分を文脈で読む",
+      "summary": "オフセット、範囲、形式上の役割で変更を説明する。",
+      "tag": "ツール",
+      "body": "## 入力を固定する\n\n自分で生成した二つのファイルについて手順とハッシュを残します。サイズが違う場合は、後続の全バイトを変更と見なす前に挿入や削除を確認します。\n\n## 構造を基準にそろえる\n\nレコード境界で対応する領域を合わせます。オフセットが変わってもフィールドの意味は同じ場合があります。\n\n## 根拠を短くまとめる\n\n再確認できる位置、範囲、フィールドの説明を残します。ヘッダーから該当領域までの経路と、変更で観察できる違いを示します。"
+    },
+    "zh-TW": {
+      "title": "讓十六進位差異有上下文",
+      "summary": "用偏移量、範圍和格式結構描述二進位變動。",
+      "tag": "工具筆記",
+      "body": "## 先固定輸入\n\n保存兩個自行產生的檔案、產生步驟和雜湊值。若檔案大小改變，先檢查有無插入或刪除，避免把後續所有位元組誤判為修改。\n\n## 按結構重新定位\n\n依照記錄邊界比對相應區域。即使檔案偏移量移動，欄位的語意也可能不變。\n\n## 留下簡短的證據鏈\n\n記錄可複查的偏移量、範圍和欄位說明。帶讀者從檔案標頭找到對應區域，說明變動造成的可觀察差異。"
+    },
+    "ko": {
+      "title": "맥락을 담은 16진수 차이 분석",
+      "summary": "오프셋, 범위와 파일 구조를 바탕으로 변경을 설명합니다.",
+      "tag": "도구",
+      "body": "## 입력 고정\n\n직접 만든 두 파일의 생성 과정과 해시를 보관합니다. 크기가 다르면 뒤따르는 모든 바이트가 바뀌었다고 판단하기 전에 삽입과 삭제를 확인합니다.\n\n## 구조로 다시 정렬\n\n레코드 경계에 맞춰 대응 영역을 정렬합니다. 파일 오프셋이 바뀌어도 필드의 의미가 유지될 수 있습니다.\n\n## 근거를 간결하게 제시\n\n확인할 수 있는 위치와 범위, 관련 필드 설명을 남깁니다. 헤더에서 해당 영역까지 찾아가는 과정과 변경으로 관찰되는 차이를 설명합니다."
+    }
+  }
+}

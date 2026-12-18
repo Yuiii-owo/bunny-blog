@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8">
+<style>*{margin:0}canvas{width:100vw;height:100vh;display:block}</style>
+<canvas id="field"></canvas><nav id="controls"></nav>
+<script>addEventListener('error',e=>document.body.dataset.error=e.message);const site={theme:{bg:'#0d1111'}},controls=document.getElementById('controls');function syncScroll(){}</script>
+<script src="/particles.js"></script><script src="/field.js"></script><script src="/layout.js"></script>
+<script>
+let shape;
+function draw(){
+  if(!shape)return;
+  const l=new Layout(innerWidth,innerHeight);
+  l.scale=1;l.mobile=false;
+  drawShape(l,shape,innerWidth/2,innerHeight/2,Math.min(innerWidth,innerHeight)/7.2);
+  particles.morph(l.points,'control');
+}
+function resize(){particles.resize(innerWidth,innerHeight,2);draw()}
+addEventListener('resize',resize);
+addEventListener('message',e=>{
+  if(e.origin!==location.origin || e.source!==parent)return;
+  Object.assign(ink,e.data.theme);document.documentElement.style.background=ink.bg;
+  shape=e.data.shape;document.body.dataset.shape=shape.type;draw()
+});
+resize();
+</script>

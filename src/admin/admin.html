@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><title>Bunny Blog · 工作台</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"/admin/three/build/three.module.js"}}</script>
+<script type="module" src="app.js"></script>
+<body>
+<aside>
+<strong><svg width="35" height="38" viewBox="0 0 36 40" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 18C-2 -2 13 -6 17 15C23 -6 36 0 24 18C39 41 -1 42 12 18Z"/><path d="M14 24v4m8-4v4"/></svg>Bunny Blog</strong>
+<nav>
+<button data-view="posts">文章管理</button>
+<button data-view="site">站点设置</button>
+<button data-view="shapes">粒子图形</button>
+</nav>
+<a href="/" target="_blank">访问博客　↗</a>
+</aside>
+<main>
+<header><span id="state">本地工作台</span><div><button id="build">构建静态站</button> <button id="save" class="primary">保存全部</button></div></header>
+<section id="page"></section>
+</main>
+<div id="message" role="status"></div>
+</body></html>
